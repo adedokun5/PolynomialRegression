@@ -67,32 +67,6 @@ affect generalization.
 -   Recognize the relationship between model complexity, overfitting,
     and generalization.
 
-## Understanding Polynomial Regression
-
-For one input feature, a degree-2 transformation can produce:
-
-\[ x `\rightarrow [x, x^2]`{=tex}\]
-
-A linear estimator can then learn:
-
-\[ `\hat{y}`{=tex} = `\beta`{=tex}\_0 + `\beta`{=tex}\_1x +
-`\beta`{=tex}\_2x\^2 \]
-
-This equation is nonlinear in the original input (x), but it remains
-linear in the coefficients
-(`\beta`{=tex}\_0,`\beta`{=tex}\_1,`\beta`{=tex}\_2). That is why
-ordinary linear-model estimators can fit polynomially transformed data.
-
-With multiple input features, polynomial transformation can also create
-interaction terms. For three features (x,y,z), degree 2 includes:
-
--   First-degree terms: (x, y, z)
--   Squared terms: (x\^2, y\^2, z\^2)
--   Pairwise interactions: (xy, xz, yz)
-
-The resulting model can learn patterns involving both individual
-features and combinations of features.
-
 ### Number of generated features
 
 For `PolynomialFeatures` with `degree=d`, `interaction_only=False`, and
@@ -198,11 +172,11 @@ Two hyperparameters are tuned:
 
 The grid therefore contains:
 
-\[ 5 `\times 7`{=tex} = 35 \]
+\[ 5 * 7 = 35 \]
 
 parameter combinations. With 5-fold cross-validation, this requires:
 
-\[ 35 `\times 5`{=tex} = 175 \]
+\[ 35 * 5 = 175 \]
 
 cross-validation fits. The final refit adds one more, for 176 fits in
 total.
